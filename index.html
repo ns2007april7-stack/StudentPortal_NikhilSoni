@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Student Portal</title>
+    <style>
+        /* 1. ANIMATED BACKGROUND COLOR */
+        @keyframes colorChange {
+            0% { background-color: #ff9a9e; }
+            25% { background-color: #fad0c4; }
+            50% { background-color: #a1c4fd; }
+            75% { background-color: #c2e9fb; }
+            100% { background-color: #ff9a9e; }
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            animation: colorChange 15s infinite alternate; /* Background changes color */
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.9); /* Semi-transparent white */
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 700px;
+        }
+
+        h1 { text-align: center; color: #333; margin-bottom: 25px; }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .box { display: flex; flex-direction: column; }
+        label { font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #555; }
+        
+        input, select {
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        button {
+            grid-column: span 2;
+            margin-top: 20px;
+            padding: 15px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* OUTPUT AREA */
+        #output {
+            margin-top: 30px;
+            display: none;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            border-top: 8px solid #333;
+        }
+
+        .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .row b { color: #555; }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <h1>Student Portal</h1>
+    
+    <div class="input-grid">
+        <div class="box"><label>1. Full Name</label><input type="text" id="v1"></div>
+        <div class="box"><label>2. Roll Number</label><input type="text" id="v2"></div>
+        <div class="box"><label>3. Branch</label><input type="text" id="v3"></div>
+        <div class="box">
+            <label>4. Semester</label>
+            <select id="v4">
+                <option>Odd Sem</option>
+                <option>Even Sem</option>
+            </select>
+        </div>
+        <div class="box"><label>5. CGPA</label><input type="number" id="v5"></div>
+        <div class="box"><label>6. Attendance %</label><input type="number" id="v6"></div>
+        <div class="box">
+            <label>7. Fees</label>
+            <select id="v7"><option>Cleared</option><option>Pending</option></select>
+        </div>
+        <div class="box">
+            <label>8. Assignments</label>
+            <select id="v8"><option>Submitted</option><option>Missing</option></select>
+        </div>
+        <div class="box"><label>9. Library Fine</label><input type="number" id="v9" value="0"></div>
+        <div class="box"><label>10. Research Topic</label><input type="text" id="v10"></div>
+        
+        <button onclick="processData()">Generate Report</button>
+    </div>
+
+    <div id="output">
+        <h3 style="text-align:center">Academic Summary Result</h3>
+        <div id="displayArea"></div>
+    </div>
+</div>
+
+<script>
+    function processData() {
+        const labels = [
+            "Student Name", "ID Number", "Department", "Current Term", 
+            "Academic Grade", "Class Attendance", "Fee Status", 
+            "Task Submission", "Library Balance", "Final Project"
+        ];
+
+        let results = "";
+        for(let i=1; i<=10; i++) {
+            let val = document.getElementById('v' + i).value;
+            results += `<div class="row"><b>${labels[i-1]}:</b> <span>${val || '---'}</span></div>`;
+        }
+
+        document.getElementById('displayArea').innerHTML = results;
+        document.getElementById('output').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
